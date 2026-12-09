@@ -61,7 +61,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T13:58:40.372Z  
+**Submitted:** 2026-12-09T14:26:05.074Z  
 
 ```java
 import java.util.*;
@@ -74,14 +74,15 @@ class Codechef
 	{
 		Stack<Integer> stack = new Stack<>();
 		
-        Scanner scanner = new Scanner(System.in);
-        int test = scanner.nextInt();
+       BufferedReader scanner = new BufferedReader(new InputStreamReader(System.in));
+        int test = Integer.parseInt(scanner.readLine().trim());
         for(int k=0;k<test;k++){
-            int maxi=0;
-        int n= scanner.nextInt();
+            long maxi=0;
+        int n= Integer.parseInt(scanner.readLine().trim());
         int [] arr = new int[n];
+        String []parts = scanner.readLine().trim().split("\\s+");
         for(int i=0;i<n;i++){
-            arr[i]= scanner.nextInt();
+            arr[i]= Integer.parseInt(parts[i]);
         }
         
         for(int i=0;i<n;i++){
@@ -90,7 +91,7 @@ class Codechef
                 stack.pop();
                 int nse = i;
                 int pse= stack.isEmpty()?-1:stack.peek();
-                maxi = Math.max(maxi,arr[ele]*(nse-pse-1));
+                maxi = Math.max(maxi,(long)arr[ele]*(nse-pse-1));
             }
             stack.push(i);
         }
@@ -99,7 +100,7 @@ class Codechef
             stack.pop();
             int nse = n;
             int pse=stack.isEmpty()?-1:stack.peek();
-            maxi= Math.max(maxi,arr[ele]*(nse-pse-1));
+            maxi= Math.max(maxi,(long)arr[ele]*(nse-pse-1));
         }
         System.out.println(maxi);
         }
